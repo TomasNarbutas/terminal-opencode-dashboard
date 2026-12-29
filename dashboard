@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set +x
+set -eu
+
+if ! command -v node >/dev/null; then
+  printf 'dashboard: Node.js 22+ must be on PATH.\n' >&2
+  exit 1
+fi
+
+launcher="$(realpath -- "$0")"
+exec node "${launcher%/*}/dashboard.mjs" "$@"
